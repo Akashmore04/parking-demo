@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParkSmart Pro - Smart Parking Management System</title>
+  
+  <!-- Google Fonts: Outfit for modern UI aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="brand-logo">
+          <i class="fa-solid fa-square-p"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">ParkSmart <span class="badge-pro">PRO</span></h1>
+          <p class="brand-subtitle">Smart Parking Slot Management System</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Live System Clock -->
+        <div class="clock-badge">
+          <i class="fa-regular fa-clock"></i>
+          <span id="liveClock">00:00:00 AM</span>
+        </div>
+
+        <!-- System Status Indicator -->
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span>Live Operations</span>
+        </div>
+
+        <!-- Quick System Reset Button -->
+        <button id="resetBtn" class="btn-secondary" title="Reset all data to default demo state">
+          <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+        </button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD STATS SUMMARY -->
+    <section class="dashboard-stats">
+      <!-- Total Slots Card -->
+      <div class="stat-card">
+        <div class="stat-icon total">
+          <i class="fa-solid fa-parking"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Capacity</span>
+          <h2 id="totalSlotsCount" class="stat-value">0</h2>
+          <span class="stat-subtext">Configured slots</span>
+        </div>
+      </div>
+
+      <!-- Available Slots Card -->
+      <div class="stat-card">
+        <div class="stat-icon available">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Available Slots</span>
+          <h2 id="availableSlotsCount" class="stat-value stat-emerald">0</h2>
+          <span class="stat-subtext">Ready to park</span>
+        </div>
+      </div>
+
+      <!-- Occupied Slots Card -->
+      <div class="stat-card">
+        <div class="stat-icon occupied">
+          <i class="fa-solid fa-car-side"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Occupied Slots</span>
+          <h2 id="occupiedSlotsCount" class="stat-value stat-rose">0</h2>
+          <span class="stat-subtext">Currently parked</span>
+        </div>
+      </div>
+
+      <!-- Occupancy Rate Card -->
+      <div class="stat-card">
+        <div class="stat-icon occupancy">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Occupancy Rate</span>
+          <h2 id="occupancyRate" class="stat-value">0%</h2>
+          <div class="progress-bar-container">
+            <div id="occupancyProgressBar" class="progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Revenue Card -->
+      <div class="stat-card">
+        <div class="stat-icon revenue">
+          <i class="fa-solid fa-sack-dollar"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Today's Revenue</span>
+          <h2 id="totalRevenue" class="stat-value stat-amber">$0.00</h2>
+          <span class="stat-subtext">Calculated on exit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT LAYOUT: Entry Form + Slot Grid -->
+    <main class="main-layout">
+      
+      <!-- LEFT COLUMN: VEHICLE ENTRY FORM -->
+      <aside class="sidebar-section">
+        <div class="card form-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-right-to-bracket"></i> Park a New Vehicle</h3>
+            <p>Assign an available slot to an incoming vehicle</p>
+          </div>
+
+          <form id="vehicleEntryForm" class="entry-form" novalidate>
+            <!-- Vehicle Plate Number -->
+            <div class="form-group">
+              <label for="vehicleNumber">
+                <i class="fa-solid fa-id-card"></i> Vehicle Plate Number
+              </label>
+              <input 
+                type="text" 
+                id="vehicleNumber" 
+                placeholder="e.g. ABC-1234 or KA-01-AB-9999" 
+                required 
+                autocomplete="off"
+              >
+              <span class="error-msg" id="vehicleNumberError">Please enter a valid vehicle plate number.</span>
+            </div>
+
+            <!-- Vehicle Type Select -->
+            <div class="form-group">
+              <label for="vehicleType">
+                <i class="fa-solid fa-car-burst"></i> Vehicle Type & Hourly Rate
+              </label>
+              <select id="vehicleType" required>
+                <option value="Car">Sedan / Hatchback ($5.00/hr)</option>
+                <option value="SUV">SUV / Van ($7.00/hr)</option>
+                <option value="Bike">Motorcycle / Bike ($2.50/hr)</option>
+                <option value="EV">Electric Vehicle (EV) ($6.00/hr)</option>
+              </select>
+            </div>
+
+            <!-- Driver/Owner Name -->
+            <div class="form-group">
+              <label for="driverName">
+                <i class="fa-solid fa-user"></i> Driver / Owner Name (Optional)
+              </label>
+              <input 
+                type="text" 
+                id="driverName" 
+                placeholder="e.g. John Doe" 
+                autocomplete="off"
+              >
+            </div>
+
+            <!-- Parking Slot Dropdown -->
+            <div class="form-group">
+              <label for="assignedSlot">
+                <i class="fa-solid fa-square-parking"></i> Assign Parking Slot
+              </label>
+              <select id="assignedSlot" required>
+                <!-- Populated dynamically via JavaScript -->
+              </select>
+              <span class="error-msg" id="assignedSlotError">Please select an available parking slot.</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-key"></i> Confirm Vehicle Entry
+            </button>
+          </form>
+        </div>
+
+        <!-- PARKING RATES & ZONES QUICK INFO CARD -->
+        <div class="card info-card">
+          <h4><i class="fa-solid fa-circle-info"></i> Slot Zone Categories</h4>
+          <ul class="zone-info-list">
+            <li>
+              <span class="zone-badge zone-a">Zone A</span>
+              <span>Standard Cars & SUVs</span>
+            </li>
+            <li>
+              <span class="zone-badge zone-b">Zone B</span>
+              <span>Motorcycles & Two-Wheelers</span>
+            </li>
+            <li>
+              <span class="zone-badge zone-c">Zone C</span>
+              <span>EV Charging Station Slots</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: PARKING SLOTS MANAGEMENT GRID -->
+      <section class="slots-section">
+        
+        <!-- CONTROL BAR: Filter Buttons & Search -->
+        <div class="controls-bar">
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">
+              <i class="fa-solid fa-layer-group"></i> All (<span id="countAll">0</span>)
+            </button>
+            <button class="filter-btn" data-filter="available">
+              <i class="fa-solid fa-circle-check"></i> Available (<span id="countAvailable">0</span>)
+            </button>
+            <button class="filter-btn" data-filter="occupied">
+              <i class="fa-solid fa-car-side"></i> Occupied (<span id="countOccupied">0</span>)
+            </button>
+          </div>
+
+          <div class="filter-dropdowns">
+            <!-- Zone Filter -->
+            <select id="zoneFilter" class="select-sm">
+              <option value="all">All Zones</option>
+              <option value="A">Zone A (Cars)</option>
+              <option value="B">Zone B (Bikes)</option>
+              <option value="C">Zone C (EV)</option>
+            </select>
+
+            <!-- Search Box -->
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Search slot or vehicle plate..."
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- DYNAMIC PARKING SLOTS CONTAINER -->
+        <div id="slotsContainer" class="slots-grid">
+          <!-- Parking Slot Cards will be rendered dynamically by app.js -->
+        </div>
+
+        <!-- EMPTY STATE MESSAGE (hidden by default) -->
+        <div id="emptyState" class="empty-state hidden">
+          <i class="fa-solid fa-magnifying-glass-minus"></i>
+          <h3>No Parking Slots Found</h3>
+          <p>Try adjusting your search query or filter criteria.</p>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <p>&copy; 2026 ParkSmart PRO System &bull; Intelligent Slot Allocation Dashboard</p>
+    </footer>
+
+  </div>
+
+  <!-- EXIT & BILLING MODAL DIALOG -->
+  <div id="exitModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-receipt"></i> Vehicle Exit & Billing Checkout</h3>
+        <button id="closeExitModalBtn" class="modal-close-btn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="receipt-header-banner">
+          <span class="receipt-slot-badge" id="modalSlotNumber">A-101</span>
+          <span class="status-tag occupied"><i class="fa-solid fa-circle"></i> Occupied</span>
+        </div>
+
+        <div class="receipt-details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Vehicle Plate</span>
+            <strong class="detail-value" id="modalVehicleNumber">-</strong>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Vehicle Type</span>
+            <strong class="detail-value" id="modalVehicleType">-</strong>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Driver Name</span>
+            <strong class="detail-value" id="modalDriverName">-</strong>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Entry Time</span>
+            <strong class="detail-value" id="modalEntryTime">-</strong>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Duration Parked</span>
+            <strong class="detail-value highlight-blue" id="modalDuration">-</strong>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Rate per Hour</span>
+            <strong class="detail-value" id="modalHourlyRate">-</strong>
+          </div>
+        </div>
+
+        <!-- Total Bill Amount Banner -->
+        <div class="billing-total-box">
+          <span>Total Parking Charge</span>
+          <h2 id="modalTotalFee">$0.00</h2>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="cancelExitBtn" class="btn-secondary">Cancel</button>
+        <button id="confirmExitBtn" class="btn-rose">
+          <i class="fa-solid fa-right-from-bracket"></i> Confirm Payment & Release Slot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL RECEIPT SUCCESS MODAL -->
+  <div id="receiptModal" class="modal-overlay hidden">
+    <div class="modal-card receipt-card">
+      <div class="modal-header success-header">
+        <h3><i class="fa-solid fa-circle-check"></i> Checkout Completed</h3>
+        <button id="closeReceiptModalBtn" class="modal-close-btn">&times;</button>
+      </div>
+
+      <div class="receipt-paper">
+        <div class="receipt-logo">
+          <i class="fa-solid fa-square-p"></i> PARKSMART PRO RECEIPT
+        </div>
+        <p class="receipt-date" id="receiptTimestamp">Date: -</p>
+        <hr class="receipt-divider">
+
+        <div class="receipt-line">
+          <span>Slot Number:</span>
+          <strong id="rcptSlot">A-101</strong>
+        </div>
+        <div class="receipt-line">
+          <span>Vehicle Plate:</span>
+          <strong id="rcptVehicle">ABC-1234</strong>
+        </div>
+        <div class="receipt-line">
+          <span>Vehicle Type:</span>
+          <span id="rcptType">Car</span>
+        </div>
+        <div class="receipt-line">
+          <span>Duration:</span>
+          <span id="rcptDuration">1 hr 15 mins</span>
+        </div>
+        <hr class="receipt-divider">
+        <div class="receipt-line grand-total">
+          <span>Amount Paid:</span>
+          <strong id="rcptAmount">$5.00</strong>
+        </div>
+
+        <p class="receipt-footer-text">Thank you for parking with ParkSmart Pro!</p>
+      </div>
+
+      <div class="modal-footer">
+        <button id="printReceiptBtn" class="btn-primary">
+          <i class="fa-solid fa-print"></i> Print Receipt
+        </button>
+        <button id="doneReceiptBtn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
