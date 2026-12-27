@@ -5,57 +5,96 @@
 /* --------------------------------------------------------------------------
    1. CSS CUSTOM PROPERTIES (DESIGN SYSTEM TOKENS)
    -------------------------------------------------------------------------- */
+
 :root {
-  /* Color Palette - Modern Dark Slate & Neon Accents */
-  --bg-main: #0b0f19;
-  --bg-card: #151c2c;
-  --bg-card-hover: #1c263b;
-  --bg-header: #111827;
-  --border-color: #232d42;
-  --border-focus: #6366f1;
+  /* Main background */
+  --bg-main: #F5F6F4;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8F9F8;
+  --bg-header: #FFFFFF;
 
-  /* Text Colors */
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  /* Borders */
+  --border-color: #E1E5E2;
+  --border-focus: #647B8B;
 
-  /* Status Colors */
-  --color-available: #10b981;
-  --bg-available: rgba(16, 185, 129, 0.12);
-  --border-available: rgba(16, 185, 129, 0.35);
+  /* Text */
+  --text-main: #29343B;
+  --text-muted: #68757D;
+  --text-dim: #89939A;
 
-  --color-occupied: #f43f5e;
-  --bg-occupied: rgba(244, 63, 94, 0.12);
-  --border-occupied: rgba(244, 63, 94, 0.35);
+  /* Parking status */
+  --color-available: #64836D;
+  --bg-available: #EDF3EE;
+  --border-available: #D2E0D4;
 
-  --color-ev: #06b6d4;
-  --bg-ev: rgba(6, 182, 212, 0.12);
-  --border-ev: rgba(6, 182, 212, 0.35);
+  --color-occupied: #B56B65;
+  --bg-occupied: #F7EFEE;
+  --border-occupied: #E8D5D2;
 
-  --color-amber: #f59e0b;
-  --color-primary: #6366f1;
-  --color-primary-hover: #4f46e5;
+  /* EV parking */
+  --color-ev: #64818B;
+  --bg-ev: #EEF2F3;
+  --border-ev: #D8E1E4;
 
-  /* Typography & Shadows */
-  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-  --shadow-glow-emerald: 0 0 15px rgba(16, 185, 129, 0.25);
-  --shadow-glow-rose: 0 0 15px rgba(244, 63, 94, 0.25);
-  --transition-fast: all 0.2s ease-in-out;
-  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Primary buttons */
+  --color-amber: #A88955;
+  --color-primary: #344B5C;
+  --color-primary-hover: #263D4E;
+
+  /* Typography */
+  --font-family: 'Segoe UI', Arial, sans-serif;
+
+  /* Corners */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(30, 40, 45, 0.05);
+  --shadow-md: 0 3px 10px rgba(30, 40, 45, 0.06);
+
+  /* Remove neon glow */
+  --shadow-glow-emerald: none;
+  --shadow-glow-rose: none;
+
+  /* Animations */
+  --transition-fast: all 0.2s ease;
+  --transition-smooth: all 0.25s ease;
 }
+
 
 /* --------------------------------------------------------------------------
    2. RESET & BASE STYLES
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   RESET & BASE STYLES
+-------------------------------------------------------------------------- */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+:root {
+  --font-family: 'Inter', sans-serif;
+
+  /* Background colors */
+  --bg-main: #111916;
+  --bg-card: #1b2621;
+  --bg-secondary: #222f28;
+
+  /* Green colors */
+  --primary: #4ade80;
+  --primary-dark: #22c55e;
+  --primary-hover: #16a34a;
+
+  /* Text colors */
+  --text-main: #e5eee8;
+  --text-secondary: #9aada1;
+
+  /* Borders */
+  --border-color: #34463b;
 }
 
 body {
@@ -81,16 +120,16 @@ body {
    3. HEADER SECTION
    -------------------------------------------------------------------------- */
 .app-header {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
+  background-color:#26352c;
+  border: 1px solid #34463b;
+  border-radius:40px;
   padding: 18px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .brand-section {
@@ -100,12 +139,12 @@ body {
 }
 
 .brand-logo {
-  width: 48px;
-  height: 48px;
+  width: 60px;
+  height: 60px;
   background: linear-gradient(135deg, var(--color-primary), #818cf8);
   color: #fff;
   font-size: 26px;
-  border-radius: var(--radius-md);
+  border-radius: 500px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -119,17 +158,6 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.badge-pro {
-  background: linear-gradient(135deg, var(--color-primary), #a855f7);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 20px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
 .brand-subtitle {
@@ -149,7 +177,7 @@ body {
   background-color: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-color);
   padding: 8px 14px;
-  border-radius: var(--radius-md);
+  border-radius: 40px;
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-muted);
@@ -169,14 +197,14 @@ body {
   background: var(--bg-available);
   border: 1px solid var(--border-available);
   padding: 8px 14px;
-  border-radius: var(--radius-md);
+  border-radius: 40px;
 }
 
 .pulse-dot {
   width: 8px;
   height: 8px;
   background-color: var(--color-available);
-  border-radius: 50%;
+  border-radius: 40px;
   box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   animation: pulse-animation 2s infinite;
 }
@@ -209,7 +237,7 @@ button {
   background-color: var(--color-primary);
   color: #fff;
   padding: 12px 20px;
-  border-radius: var(--radius-md);
+  border-radius: 40px;
   font-weight: 600;
   font-size: 0.95rem;
   display: inline-flex;
@@ -230,7 +258,7 @@ button {
   border: 1px solid var(--border-color);
   color: var(--text-main);
   padding: 8px 14px;
-  border-radius: var(--radius-md);
+  border-radius: 40px;
   font-weight: 500;
   font-size: 0.85rem;
   display: inline-flex;
@@ -516,15 +544,16 @@ button {
 }
 
 .zone-badge.zone-b {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.4);
+   background: rgba(99, 102, 241, 0.2);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.4);
 }
 
+
 .zone-badge.zone-c {
-  background: var(--bg-ev);
-  color: var(--color-ev);
-  border: 1px solid var(--border-ev);
+  background: rgba(99, 102, 241, 0.2);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.4);
 }
 
 /* --------------------------------------------------------------------------
@@ -1214,4 +1243,61 @@ button {
     flex-direction: column;
     align-items: stretch;
   }
+}
+.clock-badge,
+.status-indicator,
+.btn-secondary {
+  height: 38px;
+  box-sizing: border-box;
+}
+
+.camera-container {
+    width: 360px;
+    max-width: 100%;
+    padding: 16px;
+    background: #24352f;
+    border: 1px solid #40554c;
+    border-radius: 10px;
+    box-sizing: border-box;
+    justify-self: start;
+    align-self: start;
+}
+
+.camera-container h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #e5ebe7;
+    margin-top:8px;
+}
+
+#camera {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    background: #17231f;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.camera-container button {
+    padding: 8px 13px;
+    border: 1px solid #536b60;
+    border-radius: 6px;
+    background: #40584c;
+    color: #f1f5f2;
+    font-size: 13px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.camera-container button:hover {
+    background: #506b5c;
+}
+
+#cameraStatus {
+    font-size: 12px;
+    color: #b8c9bf;
+    margin: 10px 0 0;
 }

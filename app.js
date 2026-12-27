@@ -849,3 +849,40 @@ document.addEventListener('DOMContentLoaded', () => {
   // Periodically refresh duration display every minute
   setInterval(renderSlots, 60000);
 });
+const video = document.getElementById("camera");
+const startButton = document.getElementById("startCamera");
+const stopButton = document.getElementById("stopCamera");
+const status = document.getElementById("cameraStatus");
+
+let cameraStream = null;
+
+startButton.addEventListener("click", async () => {
+
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: true
+        });
+
+        video.srcObject = cameraStream;
+
+        status.textContent = "Camera is running";
+
+    } catch (error) {
+        status.textContent = "Unable to access camera";
+        console.error(error);
+    }
+
+});
+
+stopButton.addEventListener("click", () => {
+
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+
+        video.srcObject = null;
+        cameraStream = null;
+
+        status.textContent = "Camera is stopped";
+    }
+
+});
