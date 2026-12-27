@@ -52,7 +52,7 @@
         </button>
       </div>
     </header>
-
+   
     <!-- DASHBOARD STATS SUMMARY -->
     <section class="dashboard-stats">
       <!-- Total Slots Card -->
@@ -206,6 +206,19 @@
               <span>EV Charging Station Slots</span>
             </li>
           </ul>
+        </div>
+                <!-- LIVE PARKING CAMERA -->
+        <div class="camera-container">
+          <h2>Live Parking Camera</h2>
+
+          <video id="camera" autoplay playsinline></video>
+
+          <div class="camera-controls">
+            <button id="startCamera">Start Camera</button>
+            <button id="stopCamera">Stop Camera</button>
+          </div>
+
+          <p id="cameraStatus">Camera is currently off</p>
         </div>
       </aside>
 
